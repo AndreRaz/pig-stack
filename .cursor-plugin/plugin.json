@@ -1,7 +1,7 @@
 {
   "name": "pig-stack",
   "displayName": "pig-stack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ODD-powered engineering plugin eliminating AI slop, comment bloat, and wasted subagent tokens across runtimes.",
   "author": {
     "name": "pig-stack contributors"

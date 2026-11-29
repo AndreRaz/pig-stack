@@ -35,7 +35,7 @@ Load when called by `deslop`, or when the user invokes `/no-comments`.
 
 ## Execution Steps
 
-1. Take the file list from the caller, or resolve `<base>` (`git merge-base HEAD origin/HEAD`, fallback local `main`/`master`, else working tree) and collect changed files.
+1. Take the file list from the caller, or resolve `<base>` with `scripts/base_ref.sh` and collect changed files.
 2. Audit inline for small diffs, or spawn read-only `comment-sicko` once for larger diffs.
 3. Apply every `DELETE` and every trivial `MUST KILL` in one pass.
 4. Run the syntax or typecheck command once. When a `MUST KILL` changed code and the call is standalone, also run the focused tests once.

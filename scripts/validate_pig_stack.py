@@ -52,7 +52,8 @@ RESERVED_SKILL_NAMES = frozenset(
     }
 )
 NON_SKILL_SLASH_PATHS = frozenset({"tmp", "dev", "etc", "var", "usr", "home", "opt"})
-OPT_IN_MARKERS = ("opt-in", "user asks", "user invokes", "suggest", "backlog", "explicitly")
+OPT_IN_BEFORE = ("opt-in", "suggest", "suggesting")
+OPT_IN_AFTER = ("(opt-in)", "as opt-in")
 
 
 def parse_doc(text: str) -> tuple[dict[str, str], str]:
@@ -263,10 +264,12 @@ def check_skill_references(
         for line_no, line in enumerate(body.splitlines(), start=1):
             low = line.lower()
             for disabled in sorted(disabled_skills):
-                if f"`{disabled}`" in line or f"`/{disabled}`" in line:
-                    if not any(marker in low for marker in OPT_IN_MARKERS):
+                for match in re.finditer(rf"`/?{re.escape(disabled)}`", line):
+                    before = low[: match.start()].rstrip()
+                    after = low[match.end() :].lstrip()
+                    if not (before.endswith(OPT_IN_BEFORE) or after.startswith(OPT_IN_AFTER)):
                         errors.append(
-                            f"{rel}:{line_no}: auto-route to model-disabled skill {disabled!r} without opt-in qualifier"
+                            f"{rel}:{line_no}: auto-route to model-disabled skill {disabled!r} without adjacent opt-in qualifier"
                         )
 
 

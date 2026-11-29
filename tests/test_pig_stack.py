@@ -154,6 +154,44 @@ class PigStackVerificationTests(unittest.TestCase):
             self.assertTrue(any("skills/how/SKILL.md: unresolved file reference 'odd-protocol.md'" in e for e in errors))
             self.assertFalse(any("models.md" in e for e in errors))
 
+    def test_validator_requires_adjacent_opt_in_marker(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp) / "pig-stack"
+            install.install_target(ROOT, tmp_root, "copy", dry_run=False)
+            feature = tmp_root / "skills" / "pig-mode" / "playbooks" / "feature.md"
+            feature.write_text(
+                feature.read_text(encoding="utf-8")
+                + "\nRun `arena` now and never suggest alternatives.\nSuggest `/arena` (opt-in) when stuck.\n",
+                encoding="utf-8",
+            )
+
+            errors = validate_pig_stack.validate(tmp_root)
+            route_errors = [e for e in errors if "feature.md" in e and "model-disabled skill 'arena'" in e]
+            self.assertEqual(len(route_errors), 1)
+
+    def test_base_ref_script_resolves_merge_base_or_head(self) -> None:
+        script = ROOT / "scripts" / "base_ref.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                    cwd=repo, capture_output=True, text=True, check=True,
+                ).stdout.strip()
+
+            git("init", "-q", "-b", "trunk")
+            git("commit", "-q", "--allow-empty", "-m", "one")
+            head = git("rev-parse", "HEAD")
+            only_head = subprocess.run(["bash", str(script)], cwd=repo, capture_output=True, text=True, check=True)
+            self.assertEqual(only_head.stdout.strip(), head)
+
+            git("branch", "main")
+            git("checkout", "-q", "-b", "feature")
+            git("commit", "-q", "--allow-empty", "-m", "two")
+            on_feature = subprocess.run(["bash", str(script)], cwd=repo, capture_output=True, text=True, check=True)
+            self.assertEqual(on_feature.stdout.strip(), head)
+
     def test_installer_supports_symlink_and_copy_modes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             fake_home = Path(tmp) / "home"

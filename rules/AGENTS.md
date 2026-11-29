@@ -2,7 +2,7 @@
 
 Organic Driven Development (ODD) is the default workflow. Full detail lives in `skills/pig-mode/references/odd-protocol.md`; load it only for large or high-risk work.
 
-Paths that start with `skills/`, `agents/`, `rules/`, or `docs/` are relative to the pig-stack root, the directory that holds this file. `skills/REGISTRY.md` lists every pig-stack skill path.
+Paths that start with `skills/`, `agents/`, `rules/`, `docs/`, or `scripts/` are relative to the pig-stack root, the directory that holds this file. `skills/REGISTRY.md` lists every pig-stack skill path.
 
 ## Workflow
 

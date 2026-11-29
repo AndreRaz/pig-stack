@@ -60,7 +60,7 @@ No trigger holds by default. When in doubt, work inline.
 - A failed check or verifier blocker gets one correction batch fixing every reported blocker, then one recheck limited to those blockers.
 - The correction diff gets `deslop` scoped to the changed lines only, never a new full normalization pass.
 - A second (and final) correction runs only when the recheck shows the same blocker still failing, or a regression introduced by the correction diff itself. Pre-existing or out-of-scope new findings never earn another round.
-- Still failing after the second correction (or if a correction-caused regression remains unresolved): apply `Attack the Premise` once. If no new hypothesis exists, stop and report the unit as `partial` with the exact blocker.
+- Still failing after the second correction (or if a correction-caused regression remains unresolved): apply `Attack the Premise` once: write the premise down and test it directly. If no new hypothesis survives, stop and report the unit as `partial` with the exact blocker. A surviving hypothesis earns exactly one final correction and one recheck; then stop whatever the result (`partial` with the exact blocker if it still fails). Three corrections per unit is the hard cap.
 
 ## 6. Commit Policy
 

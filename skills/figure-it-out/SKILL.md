@@ -18,7 +18,7 @@ Load when `pig-mode` finds no matching playbook (large migrations, multi-stage c
 - Capture the baseline before changing behavior, so every check reads old value against new value.
 - Track phases and specs in `odd/tasks/<feature>.md`. Add `show-me-your-work` only for unattended runs.
 - Verify each unit before the next. `INCONCLUSIVE` is not a pass.
-- Follow the ODD correction bounds. Never retry the same hypothesis twice.
+- Follow the ODD correction bounds: at most three corrections per unit, the third only after `Attack the Premise`. Then mark the unit `partial` and report it.
 
 ## Decision Gates
 

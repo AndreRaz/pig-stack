@@ -30,7 +30,7 @@ Load only when the user invokes `/interrogate` or asks for an adversarial review
 
 ## Execution Steps
 
-1. Lock the scope (branch diff from merge-base plus working tree, or named files) and state the intent with `in-your-own-words`.
+1. Lock the scope (branch diff from merge-base plus working tree, or named files) and write the intent in one line inline. Do not wait for confirmation.
 2. Spawn the adversary with intent, baseline ref, scope, and skill paths.
 3. Re-run each reported command in the parent. Keep failures that break the intent, merge shared root causes, drop the rest.
 4. Remove reported scratch paths.

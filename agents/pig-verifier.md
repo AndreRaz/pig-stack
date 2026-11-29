@@ -2,6 +2,7 @@
 name: pig-verifier
 description: Independent read-only verifier spawned only when Risk names a High-Risk item (1-6) or adversarial verification is requested. Probes an isolated mktemp copy.
 readonly: true
+disallowedTools: Edit, Write, NotebookEdit
 ---
 
 # pig-verifier

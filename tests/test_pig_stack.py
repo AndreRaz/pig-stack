@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -101,6 +102,40 @@ class PigStackVerificationTests(unittest.TestCase):
             self.assertTrue(any(".atl/skill-registry.md is out of date" in e for e in errors))
             self.assertTrue(any("auto-route to model-disabled skill 'pig-swarm'" in e for e in errors))
             self.assertTrue(any("banned em/en dash violates unslop" in e for e in errors))
+
+    def test_validator_rejects_claude_runtime_gaps(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp) / "pig-stack"
+            install.install_target(ROOT, tmp_root, "copy", dry_run=False)
+
+            explorer = tmp_root / "agents" / "pig-explorer.md"
+            explorer.write_text(
+                explorer.read_text(encoding="utf-8").replace("disallowedTools: Edit, Write, NotebookEdit\n", ""),
+                encoding="utf-8",
+            )
+            manifest = tmp_root / ".claude-plugin" / "plugin.json"
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["agents"] = "./agents/"
+            data["hooks"] = "./hooks/missing.json"
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+
+            errors = validate_pig_stack.validate(tmp_root)
+            self.assertTrue(any("agents/pig-explorer.md: readonly agent must set disallowedTools" in e for e in errors))
+            self.assertTrue(any("agents must list .md files" in e for e in errors))
+            self.assertTrue(any("missing hooks target ./hooks/missing.json" in e for e in errors))
+
+    def test_claude_session_hook_injects_core_rules(self) -> None:
+        data = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        hooks = json.loads((ROOT / data["hooks"]).read_text(encoding="utf-8"))
+        command = hooks["hooks"]["SessionStart"][0]["hooks"][0]["command"]
+        result = subprocess.run(
+            ["bash", "-c", command],
+            env={"CLAUDE_PLUGIN_ROOT": str(ROOT), "PATH": "/usr/bin:/bin"},
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertEqual(result.stdout, (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8"))
 
     def test_installer_supports_symlink_and_copy_modes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

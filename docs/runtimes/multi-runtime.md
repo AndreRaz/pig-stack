@@ -19,7 +19,7 @@
 |---|---|---|---|
 | Antigravity | `~/.gemini/config/plugins/pig-stack/` | `rules/AGENTS.md` (loaded by plugin) | `.pig-stack/models.md` or `~/.gemini/config/pig-stack-models.md` |
 | Cursor | `~/.cursor/plugins/pig-stack/` | `.cursor/rules/pig-stack.mdc` or `AGENTS.md` | `~/.cursor/rules/pig-stack-models.mdc` |
-| Claude Code | `~/.claude/plugins/pig-stack/` | `CLAUDE.md` or `~/.claude/rules/pig-stack.md` | `~/.claude/rules/pig-stack-models.md` |
+| Claude Code | `~/.claude/plugins/pig-stack/` | `rules/AGENTS.md` (injected by the plugin SessionStart hook in `hooks/claude.json`) | `~/.claude/rules/pig-stack-models.md` |
 | Codex / OpenCode | `~/.codex/skills/` / `~/.config/opencode/skills/` | `AGENTS.md` | `.pig-stack/models.md` |
 
 ## Budget Defaults ($20 Tier Friendly)

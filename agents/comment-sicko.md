@@ -2,6 +2,7 @@
 name: comment-sicko
 description: Read-only comment-ban auditor. Hunts narration, banners, dead commented code, unjustified suppressions, and workaround alibis. Owns the comment exception list. Never edits files.
 readonly: true
+disallowedTools: Edit, Write, NotebookEdit
 ---
 
 # Comment Sicko

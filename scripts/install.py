@@ -22,6 +22,7 @@ COPY_ITEMS = (
     "assets",
     "agents",
     "docs",
+    "hooks",
     "rules",
     "skills",
     "scripts",

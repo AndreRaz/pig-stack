@@ -181,7 +181,24 @@ def check_agents(root: Path, errors: list[str]) -> int:
             errors.append(f"{rel}: name does not match filename stem")
         if "## Output Contract" not in body:
             errors.append(f"{rel}: missing ## Output Contract")
+        if meta.get("readonly") == "true" and "Edit" not in meta.get("disallowedTools", ""):
+            errors.append(f"{rel}: readonly agent must set disallowedTools (Claude Code ignores readonly)")
     return len(agent_files)
+
+
+def check_claude_manifest(root: Path, errors: list[str]) -> None:
+    path = root / ".claude-plugin" / "plugin.json"
+    if not path.exists():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    agents = data.get("agents")
+    if agents is not None:
+        entries = agents if isinstance(agents, list) else [agents]
+        if not all(str(e).endswith(".md") for e in entries):
+            errors.append(".claude-plugin/plugin.json: agents must list .md files; omit it to auto-discover agents/")
+    hooks = data.get("hooks")
+    if isinstance(hooks, str) and not (root / hooks).exists():
+        errors.append(f".claude-plugin/plugin.json: missing hooks target {hooks}")
 
 
 def check_links_and_forbidden(root: Path, errors: list[str]) -> None:
@@ -298,6 +315,7 @@ def validate(root: Path) -> list[str]:
     skill_names, disabled_skills = check_skills(root, errors)
     check_manifests(root, errors, skill_names)
     check_agents(root, errors)
+    check_claude_manifest(root, errors)
     check_links_and_forbidden(root, errors)
     check_skill_references(root, skill_names, disabled_skills, errors)
     check_unslop_dashes(root, errors)

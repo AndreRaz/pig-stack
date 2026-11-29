@@ -7,5 +7,5 @@
   },
   "license": "MIT",
   "skills": "./skills/",
-  "agents": "./agents/"
+  "hooks": "./hooks/claude.json"
 }

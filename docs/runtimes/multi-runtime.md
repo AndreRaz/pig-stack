@@ -27,3 +27,17 @@
 - All roles default to `inherit-parent` so standard runs never force expensive model upgrades or parallel multi-model panels.
 - Read `.pig-stack/models.md` (workspace) first, then the runtime's user-level `pig-stack-models` rule if present.
 - If a subagent call rejects a configured model slug, drop `model` (`inherit-parent`), note it in one line, and continue.
+
+## `.pig-stack/models.md` Format
+
+One table, one row per role. A missing file, a missing row, or `inherit-parent` means the subagent runs on the parent model. Values are `inherit-parent`, `auto`, or a model identifier confirmed available in the active runtime. Panel roles (`arena runners`, `interrogate reviewers`, `pig-swarm workers`) take a comma-separated list.
+
+| role | model |
+|---|---|
+| pig-worker | inherit-parent |
+| pig-explorer | inherit-parent |
+| pig-verifier | inherit-parent |
+| comment-sicko | inherit-parent |
+| arena runners | inherit-parent |
+| interrogate reviewers | inherit-parent |
+| pig-swarm workers | inherit-parent |

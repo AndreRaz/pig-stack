@@ -192,6 +192,26 @@ class PigStackVerificationTests(unittest.TestCase):
             on_feature = subprocess.run(["bash", str(script)], cwd=repo, capture_output=True, text=True, check=True)
             self.assertEqual(on_feature.stdout.strip(), head)
 
+    def test_validator_enforces_models_config_roles(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp) / "pig-stack"
+            install.install_target(ROOT, tmp_root, "copy", dry_run=False)
+            doc = tmp_root / "docs" / "runtimes" / "multi-runtime.md"
+            doc.write_text(
+                doc.read_text(encoding="utf-8").replace("| pig-explorer | inherit-parent |", "| pig-scout | inherit-parent |"),
+                encoding="utf-8",
+            )
+            arena = tmp_root / "skills" / "arena" / "SKILL.md"
+            arena.write_text(
+                arena.read_text(encoding="utf-8").replace("sets `arena runners`", "sets `arena judges`"),
+                encoding="utf-8",
+            )
+
+            errors = validate_pig_stack.validate(tmp_root)
+            self.assertTrue(any("models.md format example: unknown role 'pig-scout'" in e for e in errors))
+            self.assertTrue(any("models.md format example: missing role 'pig-explorer'" in e for e in errors))
+            self.assertTrue(any("skills/arena/SKILL.md: unknown .pig-stack/models.md role 'arena judges'" in e for e in errors))
+
     def test_installer_supports_symlink_and_copy_modes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             fake_home = Path(tmp) / "home"

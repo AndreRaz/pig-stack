@@ -52,6 +52,20 @@ RESERVED_SKILL_NAMES = frozenset(
     }
 )
 NON_SKILL_SLASH_PATHS = frozenset({"tmp", "dev", "etc", "var", "usr", "home", "opt"})
+MODEL_ROLES = frozenset(
+    {
+        "pig-worker",
+        "pig-explorer",
+        "pig-verifier",
+        "comment-sicko",
+        "arena runners",
+        "interrogate reviewers",
+        "pig-swarm workers",
+    }
+)
+MODELS_DOC = Path("docs") / "runtimes" / "multi-runtime.md"
+MODELS_HEADING = "## `.pig-stack/models.md` Format"
+MODELS_ROLE_REF_RE = re.compile(r"`\.pig-stack/models\.md` sets `([^`]+)`")
 OPT_IN_BEFORE = ("opt-in", "suggest", "suggesting")
 OPT_IN_AFTER = ("(opt-in)", "as opt-in")
 
@@ -286,6 +300,25 @@ def check_file_references(root: Path, errors: list[str]) -> None:
                 errors.append(f"{rel}: unresolved file reference {ref!r}; use a path from the pig-stack root")
 
 
+def check_models_config(root: Path, errors: list[str]) -> None:
+    doc = root / MODELS_DOC
+    text = doc.read_text(encoding="utf-8") if doc.exists() else ""
+    if MODELS_HEADING not in text:
+        errors.append(f"{MODELS_DOC.as_posix()}: missing section {MODELS_HEADING!r}")
+    else:
+        section = text.split(MODELS_HEADING, 1)[1].split("\n## ", 1)[0]
+        rows = [line.strip("|").split("|") for line in section.splitlines() if line.startswith("|")]
+        roles = {cells[0].strip() for cells in rows[2:] if cells}
+        for role in sorted(roles - MODEL_ROLES):
+            errors.append(f"{MODELS_DOC.as_posix()}: models.md format example: unknown role {role!r}")
+        for role in sorted(MODEL_ROLES - roles):
+            errors.append(f"{MODELS_DOC.as_posix()}: models.md format example: missing role {role!r}")
+    for md in sorted((root / "skills").rglob("*.md")):
+        for role in MODELS_ROLE_REF_RE.findall(md.read_text(encoding="utf-8")):
+            if role not in MODEL_ROLES:
+                errors.append(f"{md.relative_to(root).as_posix()}: unknown .pig-stack/models.md role {role!r}")
+
+
 def check_unslop_dashes(root: Path, errors: list[str]) -> None:
     for folder in ("skills", "agents", "rules"):
         base = root / folder
@@ -337,6 +370,7 @@ def validate(root: Path) -> list[str]:
     check_links_and_forbidden(root, errors)
     check_skill_references(root, skill_names, disabled_skills, errors)
     check_file_references(root, errors)
+    check_models_config(root, errors)
     check_unslop_dashes(root, errors)
     check_registry(root, errors)
     check_python_comment_ban(root, errors)

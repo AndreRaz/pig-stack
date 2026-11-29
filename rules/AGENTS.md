@@ -14,7 +14,7 @@ Paths that start with `skills/`, `agents/`, `rules/`, `docs/`, or `scripts/` are
 
 ## Budget
 
-- All subagents use `inherit-parent` unless `.pig-stack/models.md` overrides a role.
+- Before each subagent spawn, read that role's row in `.pig-stack/models.md` (format in `docs/runtimes/multi-runtime.md`). A missing file or row means `inherit-parent`.
 - `arena`, `interrogate` panels, and `pig-swarm` run only when the user asks.
 
 ## Code

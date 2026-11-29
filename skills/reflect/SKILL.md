@@ -10,7 +10,7 @@ metadata:
 
 ## Activation Contract
 
-Load ONLY when the user invokes `/reflect` or asks to turn lessons from the current session into durable skill updates.
+Load when the user invokes `/reflect` or asks to turn lessons from the current session into durable skill updates. Never load it on your own initiative.
 
 ## Hard Rules
 

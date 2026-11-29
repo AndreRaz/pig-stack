@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 ## Activation Contract
 
-Load when the user points out a mistake agents repeat in this repository, or invokes `/correct`.
+Load only when the user invokes `/correct`. When the user points out a mistake agents repeat in this repository, suggest `/correct` (opt-in) instead of loading it.
 
 ## Hard Rules
 

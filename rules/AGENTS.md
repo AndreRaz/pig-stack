@@ -9,7 +9,7 @@ Paths that start with `skills/`, `agents/`, `rules/`, `docs/`, or `scripts/` are
 - Authorize first: explain, review, audit, compare, and plan requests stay read-only.
 - Small tasks (understood, no High-Risk item, resumable from the request plus `git diff`) run inline with no feature document and no subagents.
 - Large tasks create `odd/tasks/<feature-name>.md` before the first source write.
-- Delegate only on a real trigger (exact rules in `skills/pig-mode/references/odd-protocol.md` section 3): Mapping, Writer (2+ independent ~100-line units with disjoint edit paths), or Verification (High-Risk: data, security, shared contracts, concurrency, delivery, no regression test).
+- Delegate only on a real trigger (exact rules in `skills/pig-mode/references/odd-protocol.md` section 3): Mapping (deciding needs more than one batch of 3 parallel bounded reads, ~10k tokens, or more than ~5 sequential lookups; reading files you are about to edit does not count), Writer (2+ independent ~100-line units with disjoint edit paths), or Verification (High-Risk: data, security, shared contracts, concurrency, delivery, no regression test).
 - Close once: `deslop`, then verification, then `pig-verifier` only for High-Risk. One correction batch plus one recheck (two max if the same blocker persists or the correction introduced a regression), then at most one more after `Attack the Premise`. Three corrections per unit is the hard cap. Never loop.
 
 ## Budget

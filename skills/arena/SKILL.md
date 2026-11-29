@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 ## Activation Contract
 
-Load only when the user invokes `/arena`, or when `architect` returned an open prototype question about an expensive, hard-to-reverse design.
+Load only when the user invokes `/arena`. When `architect` returns an open prototype question about an expensive, hard-to-reverse design, suggest `/arena` (opt-in) instead of loading it.
 
 ## Hard Rules
 

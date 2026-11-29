@@ -1,6 +1,6 @@
 ---
 name: pig-explorer
-description: Read-only codebase mapper invoked only when the odd-protocol.md section 3 Mapping trigger holds. Returns a compact path:line map under 2k tokens.
+description: Read-only codebase mapper invoked only when the ODD Mapping trigger (skills/pig-mode/references/odd-protocol.md section 3) holds. Returns a compact path:line map under 2k tokens.
 readonly: true
 disallowedTools: Edit, Write, NotebookEdit
 ---

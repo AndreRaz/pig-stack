@@ -18,6 +18,8 @@ import generate_registry
 
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.DOTALL)
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+FILE_REF_RE = re.compile(r"`([A-Za-z0-9_./-]+\.(?:md|py|sh|json|tsv))`")
+GENERIC_FILE_NAMES = frozenset({"SKILL.md", "AGENTS.md", "README.md", "plugin.json"})
 SLASH_SKILL_RE = re.compile(r"`/([a-z][a-z0-9-]+)`")
 PROMPT_SLASH_SKILL_RE = re.compile(r"(?:^|\s)/([a-z][a-z0-9-]+)\b")
 MAX_SKILL_WORDS = 750
@@ -268,6 +270,19 @@ def check_skill_references(
                         )
 
 
+def check_file_references(root: Path, errors: list[str]) -> None:
+    md_files = [p for p in root.rglob("*.md") if ".git" not in p.parts and ".atl" not in p.parts]
+    repo_names = {p.name for p in root.rglob("*") if p.is_file() and ".git" not in p.parts}
+    for md in sorted(md_files):
+        rel = md.relative_to(root).as_posix()
+        for ref in sorted(set(FILE_REF_RE.findall(md.read_text(encoding="utf-8")))):
+            name = Path(ref).name
+            if name in GENERIC_FILE_NAMES or name not in repo_names:
+                continue
+            if not ((md.parent / ref).exists() or (root / ref).exists()):
+                errors.append(f"{rel}: unresolved file reference {ref!r}; use a path from the pig-stack root")
+
+
 def check_unslop_dashes(root: Path, errors: list[str]) -> None:
     for folder in ("skills", "agents", "rules"):
         base = root / folder
@@ -280,13 +295,13 @@ def check_unslop_dashes(root: Path, errors: list[str]) -> None:
 
 
 def check_registry(root: Path, errors: list[str]) -> None:
-    registry_path = root / ".atl" / "skill-registry.md"
+    registry_path = root / "skills" / "REGISTRY.md"
     if not registry_path.exists():
-        errors.append("missing .atl/skill-registry.md; run python3 scripts/generate_registry.py")
+        errors.append("missing skills/REGISTRY.md; run python3 scripts/generate_registry.py")
         return
     expected = generate_registry.render_registry(root)
     if registry_path.read_text(encoding="utf-8") != expected:
-        errors.append(".atl/skill-registry.md is out of date; run python3 scripts/generate_registry.py")
+        errors.append("skills/REGISTRY.md is out of date; run python3 scripts/generate_registry.py")
 
 
 def check_python_comment_ban(root: Path, errors: list[str]) -> None:
@@ -318,6 +333,7 @@ def validate(root: Path) -> list[str]:
     check_claude_manifest(root, errors)
     check_links_and_forbidden(root, errors)
     check_skill_references(root, skill_names, disabled_skills, errors)
+    check_file_references(root, errors)
     check_unslop_dashes(root, errors)
     check_registry(root, errors)
     check_python_comment_ban(root, errors)

@@ -14,24 +14,25 @@ Load after creating, moving, or updating skills, or when resolving exact `SKILL.
 
 ## Hard Rules
 
-- **Index only, never summarize:** `.atl/skill-registry.md` stores `name`, `Trigger / description`, `scope`, and exact `path`. Subagents read the full `SKILL.md` so intent never degrades.
-- **Deterministic generation:** Use `python3 scripts/generate_registry.py` when present instead of hand-writing the index.
+- **Index only, never summarize:** Registries store `name`, `Trigger / description`, `scope`, and exact `path`. Subagents read the full `SKILL.md` so intent never degrades.
+- **Two sources:** pig-stack skills come from `skills/REGISTRY.md`, with paths resolved against the pig-stack root. Project skills come from the project's `.atl/skill-registry.md` when present. Never write pig-stack paths into the project registry.
+- **Absolute paths in briefs:** Resolve every path to an absolute path before passing it to a subagent.
 - **Cap injected paths:** Pass at most 5 matching `SKILL.md` paths per subagent launch under `## Skills to load before work`, prioritizing file/code context over general workflow skills.
-- **Self-correct on fallback:** If a subagent returns `skill_resolution` other than `paths-injected`, re-read `.atl/skill-registry.md` before the next delegation.
+- **Self-correct on fallback:** If a subagent returns `skill_resolution` other than `paths-injected`, re-resolve the paths from both sources before the next delegation.
 
 ## Decision Gates
 
 | Situation | Action |
 |---|---|
-| `scripts/generate_registry.py` exists | Run it to update `.atl/skill-registry.md`. |
-| No generator script in target repo | Scan `./skills`, `.agents/skills`, `.cursor/skills`, `.claude/skills` read-only and select exact paths. |
+| Editing pig-stack itself | Run `python3 scripts/generate_registry.py` to refresh `skills/REGISTRY.md`. |
+| Project has no `.atl/skill-registry.md` | Scan `./skills`, `.agents/skills`, `.cursor/skills`, `.claude/skills` read-only and select exact paths. |
 | Same skill name exists in project and globally | Project skill overrides global skill. |
 
 ## Execution Steps
 
-1. Refresh or read `.atl/skill-registry.md`.
+1. Read `skills/REGISTRY.md` and the project registry, or scan when the project has none.
 2. Match the delegated task's file extensions and actions against the `Trigger` column (max 5 skills).
-3. Inject exact paths in the subagent brief under `## Skills to load before work`.
+3. Inject absolute paths in the subagent brief under `## Skills to load before work`.
 
 ## Output Contract
 

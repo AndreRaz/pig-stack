@@ -5,4 +5,4 @@ decisions.tsv
 .pig-stack/
 
 /.aws/
-/.atl/.skill-registry.cache.json
+/.atl/

@@ -26,7 +26,6 @@ COPY_ITEMS = (
     "rules",
     "skills",
     "scripts",
-    ".atl",
     "README.md",
 )
 

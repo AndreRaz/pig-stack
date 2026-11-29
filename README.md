@@ -109,7 +109,7 @@ most of the time i want one entry point. sometimes i know exactly what needs doi
 | [`/pig-mode`](skills/pig-mode/SKILL.md) | A real engineering task: understand it, choose a playbook, implement, and verify. |
 | [`/pig-help`](skills/pig-help/SKILL.md) | I don't know which command to start with. |
 | [`/setup-pig-stack`](skills/setup-pig-stack/SKILL.md) | Set model choices and cost-conscious defaults in `.pig-stack/models.md`. |
-| [`/skill-registry`](skills/skill-registry/SKILL.md) | Refresh `.atl/skill-registry.md` so agents can find exact skill files. |
+| [`/skill-registry`](skills/skill-registry/SKILL.md) | Resolve exact skill paths for agents from `skills/REGISTRY.md` and the project registry. |
 | [`/deslop`](skills/deslop/SKILL.md) | Remove unnecessary wrappers, dead code, speculative fallbacks, and AI-generated clutter. |
 | [`/no-comments`](skills/no-comments/SKILL.md) | Audit and remove comments; turn important rules into types, lint, or tests. |
 | [`/unslop`](skills/unslop/SKILL.md) | Make docs, PR descriptions, and replies sound like a person wrote them. |
@@ -164,7 +164,7 @@ it classifies the work, decides whether a mapping, writing, or verification step
 
 `pig-mode` uses a **7-step ODD flow** with **11 playbooks**. the full decision gates live in [`skills/pig-mode/SKILL.md`](skills/pig-mode/SKILL.md) and the [playbook directory](skills/pig-mode/playbooks/).
 
-i keep the **24 engineering principles** in [`principles.md`](skills/pig-mode/references/principles.md). they're there to guide decisions, not to be loaded word-for-word into every conversation. the short skill contracts and the registry at [`.atl/skill-registry.md`](.atl/skill-registry.md) tell agents where to find the detail they actually need.
+i keep the **24 engineering principles** in [`skills/pig-mode/references/principles.md`](skills/pig-mode/references/principles.md). they're there to guide decisions, not to be loaded word-for-word into every conversation. the short skill contracts and the registry at [`skills/REGISTRY.md`](skills/REGISTRY.md) tell agents where to find the detail they actually need.
 
 ## model costs aren't an afterthought
 
@@ -184,7 +184,7 @@ there isn't a hidden service to run. the stack is rules, skills, agents, and a s
 | Main skill | Task entry point, 7 ODD steps, and 11 playbooks | [`skills/pig-mode/SKILL.md`](skills/pig-mode/SKILL.md) |
 | Runtime adapter | Maps tools, paths, and model settings across runtimes | [`docs/runtimes/multi-runtime.md`](docs/runtimes/multi-runtime.md) |
 | Agents | Worker, explorer, verifier, and comment reviewer | [`agents/`](agents/) |
-| Registry | Exact skill paths for agents | [`.atl/skill-registry.md`](.atl/skill-registry.md) |
+| Registry | Exact skill paths for agents | [`skills/REGISTRY.md`](skills/REGISTRY.md) |
 | Scripts | Installation and deterministic validation | [`scripts/`](scripts/) |
 
 ## verify the stack itself

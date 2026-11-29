@@ -23,7 +23,7 @@ class PigStackVerificationTests(unittest.TestCase):
 
     def test_registry_is_up_to_date(self) -> None:
         rendered = generate_registry.render_registry(ROOT)
-        registry_path = ROOT / ".atl" / "skill-registry.md"
+        registry_path = ROOT / "skills" / "REGISTRY.md"
         self.assertTrue(registry_path.exists())
         self.assertEqual(registry_path.read_text(encoding="utf-8"), rendered)
 
@@ -87,7 +87,7 @@ class PigStackVerificationTests(unittest.TestCase):
             str_py = tmp_root / "scripts" / "string_ok.py"
             str_py.write_text('TEXT = """\n# markdown heading inside string\n"""\n', encoding="utf-8")
 
-            reg_path = tmp_root / ".atl" / "skill-registry.md"
+            reg_path = tmp_root / "skills" / "REGISTRY.md"
             reg_path.write_text("# stale registry\n", encoding="utf-8")
 
             ref_path = tmp_root / "skills" / "pig-mode" / "references" / "principles.md"
@@ -99,7 +99,7 @@ class PigStackVerificationTests(unittest.TestCase):
             errors = validate_pig_stack.validate(tmp_root)
             self.assertTrue(any("inline_bad.py:1: banned comment line" in e for e in errors))
             self.assertFalse(any("string_ok.py" in e for e in errors))
-            self.assertTrue(any(".atl/skill-registry.md is out of date" in e for e in errors))
+            self.assertTrue(any("skills/REGISTRY.md is out of date" in e for e in errors))
             self.assertTrue(any("auto-route to model-disabled skill 'pig-swarm'" in e for e in errors))
             self.assertTrue(any("banned em/en dash violates unslop" in e for e in errors))
 
@@ -135,7 +135,24 @@ class PigStackVerificationTests(unittest.TestCase):
             text=True,
             check=True,
         )
-        self.assertEqual(result.stdout, (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertEqual(
+            result.stdout,
+            f"pig-stack root: {ROOT}\n\n" + (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8"),
+        )
+
+    def test_validator_rejects_bare_repo_file_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp) / "pig-stack"
+            install.install_target(ROOT, tmp_root, "copy", dry_run=False)
+            how_md = tmp_root / "skills" / "how" / "SKILL.md"
+            how_md.write_text(
+                how_md.read_text(encoding="utf-8") + "\nSee `odd-protocol.md` and `.pig-stack/models.md`.\n",
+                encoding="utf-8",
+            )
+
+            errors = validate_pig_stack.validate(tmp_root)
+            self.assertTrue(any("skills/how/SKILL.md: unresolved file reference 'odd-protocol.md'" in e for e in errors))
+            self.assertFalse(any("models.md" in e for e in errors))
 
     def test_installer_supports_symlink_and_copy_modes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

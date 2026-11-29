@@ -31,7 +31,7 @@ Load when initializing `pig-stack` in a workspace, configuring role models, or t
 
 1. Inspect existing `.pig-stack/models.md` (and runtime model rules if present) plus available runtime model choices.
 2. Ask the user to select a budget tier (`balanced`, `economy`, or `multi-model` with explicit role overrides).
-3. Write the idempotent configuration file (`.pig-stack/models.md` plus `.atl/skill-registry.md` refresh via `python3 scripts/generate_registry.py` if in repo, or `skill-registry`).
+3. Write the idempotent configuration file `.pig-stack/models.md`, then refresh the project registry with `skill-registry`.
 4. Offer once to generate a project verification skill (`create-verification-skill`) if no `verify-*` skill exists yet.
 
 ## Output Contract

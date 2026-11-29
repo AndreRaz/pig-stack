@@ -7,7 +7,7 @@
 | Concept | Antigravity | Cursor | Claude Code | Codex / OpenCode / Pi |
 |---|---|---|---|---|
 | Spawn worker | `invoke_subagent` (plugin registers the 4 agents; `define_subagent` only as fallback without plugin) | `Task` (`subagent_type: pig-worker`) | `Agent` (`subagent_type: pig-stack:pig-worker`) | Runtime subagent tool |
-| Parallel fan-out | Multiple `invoke_subagent` calls (or `/pig-swarm` when user asks) | Multiple `Task` calls (`run_in_background: true`) | Multiple `Agent` calls | Parallel worker spawns |
+| Parallel fan-out | Multiple `invoke_subagent` calls (`/pig-swarm` for read-only fan-out when the user asks) | Multiple `Task` calls (`run_in_background: true`) | Multiple `Agent` calls | Parallel worker spawns |
 | Ask user | `ask_question` | `AskQuestion` | `AskUserQuestion` (plain text in `-p`) | Plain text / runtime prompt |
 | Task tracking | `odd/tasks/<feature>.md` + visible checklist | `odd/tasks/<feature>.md` + TodoWrite | `odd/tasks/<feature>.md` + `TodoWrite` | `odd/tasks/<feature>.md` |
 | Isolated edits | `Workspace: "branch"` / `"share"` or `Allowed edit paths` | `git worktree` or `Allowed edit paths` | `isolation: "worktree"` or `Allowed edit paths` | `git worktree` or `Allowed edit paths` |

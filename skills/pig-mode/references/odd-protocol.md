@@ -46,7 +46,7 @@ No trigger holds by default. When in doubt, work inline.
 - **Mapping:** Understanding needs more than one bounded read batch (3 parallel reads, ~10k tokens) or more than ~5 sequential lookups before you can decide. Spawn one read-only `pig-explorer` (handoff <= ~2k tokens, one parent spot check).
 - **Writer:** Two or more independent behavior units (~100+ changed lines each) with disjoint `## Allowed edit paths`, launched in the same turn, or the ~150k parent-context backstop. Size or file count alone never qualifies.
 - **Verification:** The `Risk:` line names an item from section 2. Spawn one read-only `pig-verifier`.
-- **Parallel writers:** Same local tree only with disjoint edit paths, the parent owns git, workers run no repo-wide formatters or installs. Use isolated worktrees only when units share a file.
+- **Parallel writers:** Same local tree only with disjoint edit paths, the parent owns git, workers run no repo-wide formatters, generators, or installs. Use isolated worktrees only when units share a file. Each brief carries `Spec:`, `## Allowed edit paths`, `## Invariants`, skill paths, and `## Verification`. The parent checks every diff stayed inside its edit paths. Respawn a worker at most once, only when its result lacks the evidence its brief required; a second miss is a recorded gap, never a pass. The Close Sequence full suite over the combined diff is the seam check.
 
 ## 4. Close Sequence (run once, in order)
 

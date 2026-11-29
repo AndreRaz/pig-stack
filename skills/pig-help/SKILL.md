@@ -27,7 +27,7 @@ Load when the user asks how `pig-stack` works, which skill to use, or how to con
 | Clean AI code + comment slop before PR | `/deslop` (runs `no-comments` once) |
 | Design types/boundaries before coding | `/architect` |
 | Don't know the expert words for the problem | `/reframe` (opt-in) |
-| Parallel disjoint slices | `/pig-swarm` (opt-in) |
+| Parallel read-only checks or candidate race | `/pig-swarm` (opt-in) |
 | Adversarial check / design bakeoff | `/interrogate` (opt-in) or `/arena` (opt-in) |
 | Prove real app behavior end-to-end | `/create-verification-skill` |
 

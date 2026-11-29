@@ -123,7 +123,7 @@ most of the time i want one entry point. sometimes i know exactly what needs doi
 | [`/sharpen`](skills/sharpen/SKILL.md) | Improve a vague task brief without executing it yet. |
 | [`/reframe`](skills/reframe/SKILL.md) | Learn the expert words for what you're building, then rewrite your description with them. |
 | [`/recall`](skills/recall/SKILL.md) | Resume work from ODD task records, git history, and existing context. |
-| [`/pig-swarm`](skills/pig-swarm/SKILL.md) | Split independent work across agents with separate edit boundaries. Opt-in. |
+| [`/pig-swarm`](skills/pig-swarm/SKILL.md) | Run read-only checks or a race between candidate solutions in parallel. Opt-in. |
 | [`/arena`](skills/arena/SKILL.md) | Compare competing implementations in isolated worktrees. Opt-in. |
 | [`/interrogate`](skills/interrogate/SKILL.md) | Challenge a change and keep only runtime-proven findings. Opt-in. |
 | [`/create-verification-skill`](skills/create-verification-skill/SKILL.md) | Give a project a repeatable way to verify the actual application. |

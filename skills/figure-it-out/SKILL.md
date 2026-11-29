@@ -25,7 +25,7 @@ Load when `pig-mode` finds no matching playbook (large migrations, multi-stage c
 | Situation | Action |
 |---|---|
 | Hard-to-reverse design choice | `architect` once. Suggest `/arena` (opt-in) only if it returns an open prototype question. |
-| Independent seams with ~100+ lines each | Suggest `/pig-swarm` (opt-in) with disjoint edit paths. |
+| Independent seams with ~100+ lines each | Writer trigger: parallel `pig-worker` calls per `skills/pig-mode/references/odd-protocol.md` section 3. |
 | A fix repeats across units | Suggest `/correct` (opt-in) after the run, not during it. |
 
 ## Execution Steps

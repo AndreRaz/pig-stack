@@ -225,13 +225,33 @@ class PigStackVerificationTests(unittest.TestCase):
             self.assertTrue(cursor_dest.is_symlink())
             self.assertEqual(cursor_dest.resolve(), ROOT)
 
-            rc_copy = install.main(
-                ["--target", "claude", "--mode", "copy", "--home", str(fake_home), "--source", str(ROOT)]
-            )
-            self.assertEqual(rc_copy, 0)
-            claude_dest = fake_home / ".claude" / "plugins" / "pig-stack"
-            self.assertTrue((claude_dest / ".claude-plugin" / "plugin.json").exists())
-            self.assertTrue((claude_dest / "skills" / "pig-mode" / "SKILL.md").exists())
+            for _ in range(2):
+                rc_copy = install.main(
+                    ["--target", "codex", "--mode", "copy", "--home", str(fake_home), "--source", str(ROOT)]
+                )
+                self.assertEqual(rc_copy, 0)
+            codex_dest = fake_home / ".codex" / "skills" / "pig-stack"
+            self.assertTrue((codex_dest / "skills" / "pig-mode" / "SKILL.md").exists())
+            self.assertNotIn("claude", install.RUNTIME_TARGETS)
+
+    def test_installer_refuses_to_replace_foreign_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "home"
+            foreign = fake_home / ".cursor" / "plugins" / "pig-stack"
+            foreign.mkdir(parents=True)
+            (foreign / "notes.txt").write_text("mine\n", encoding="utf-8")
+            argv = ["--target", "cursor", "--home", str(fake_home), "--source", str(ROOT)]
+
+            self.assertEqual(install.main(argv), 1)
+            self.assertEqual((foreign / "notes.txt").read_text(encoding="utf-8"), "mine\n")
+
+            self.assertEqual(install.main([*argv, "--force"]), 0)
+            self.assertTrue(foreign.is_symlink())
+
+    def test_claude_marketplace_lists_this_plugin(self) -> None:
+        data = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in data["plugins"]], ["pig-stack"])
+        self.assertEqual(data["plugins"][0]["source"], "./")
 
     def test_decision_log_helper_sanitizes_formula_and_tabs(self) -> None:
         log_sh = ROOT / "skills" / "show-me-your-work" / "scripts" / "log.sh"

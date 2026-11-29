@@ -31,21 +31,21 @@ there's also a strict **no-comments rule**. the goal isn't to hide complexity; i
 
 ## install
 
-from the repository root, choose the runtime you use:
+in Claude Code, install it from the marketplace:
+
+```text
+/plugin install pig-stack --marketplace AndreRaz/pig-stack
+```
+
+for other runtimes, run the installer from the repository root:
 
 ```bash
 python3 scripts/install.py --target antigravity
 python3 scripts/install.py --target cursor
-python3 scripts/install.py --target claude
-```
-
-or install across supported runtimes:
-
-```bash
 python3 scripts/install.py --target all --mode symlink
 ```
 
-if your runtime doesn't support symlinked plugin directories, use `--mode copy`.
+if your runtime doesn't support symlinked plugin directories, use `--mode copy`. the installer never replaces a directory that isn't a pig-stack install; pass `--force` only when you mean to.
 
 ## get started
 

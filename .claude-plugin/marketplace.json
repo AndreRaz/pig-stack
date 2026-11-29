@@ -1,0 +1,14 @@
+{
+  "name": "pig-stack",
+  "description": "pig-stack: ODD engineering workflow, anti-slop cleanup, and bounded verification for coding agents.",
+  "owner": {
+    "name": "pig-stack contributors"
+  },
+  "plugins": [
+    {
+      "name": "pig-stack",
+      "source": "./",
+      "description": "ODD-powered engineering plugin eliminating AI slop, comment bloat, and wasted subagent tokens across runtimes."
+    }
+  ]
+}

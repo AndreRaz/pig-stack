@@ -2,15 +2,16 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
+import sys
 from pathlib import Path
 
 
 RUNTIME_TARGETS = {
     "antigravity": Path(".gemini/config/plugins/pig-stack"),
     "cursor": Path(".cursor/plugins/pig-stack"),
-    "claude": Path(".claude/plugins/pig-stack"),
     "codex": Path(".codex/skills/pig-stack"),
     "opencode": Path(".config/opencode/skills/pig-stack"),
 }
@@ -30,12 +31,27 @@ COPY_ITEMS = (
 )
 
 
+def is_pig_stack_install(path: Path) -> bool:
+    if path.is_symlink():
+        return True
+    manifest = path / "plugin.json"
+    if not manifest.is_file():
+        return False
+    try:
+        return json.loads(manifest.read_text(encoding="utf-8")).get("name") == "pig-stack"
+    except (OSError, ValueError):
+        return False
+
+
 def install_target(
     source_root: Path,
     dest_path: Path,
     mode: str,
     dry_run: bool,
+    force: bool = False,
 ) -> str:
+    if (dest_path.exists() or dest_path.is_symlink()) and not force and not is_pig_stack_install(dest_path):
+        raise FileExistsError(f"{dest_path} exists and is not a pig-stack install; rerun with --force to replace it")
     if dry_run:
         return f"DRY-RUN {mode}: {source_root} -> {dest_path}"
 
@@ -73,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--home", type=Path, default=Path.home())
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true", help="replace a destination that is not a pig-stack install")
     args = parser.parse_args(argv)
 
     source_root = args.source.resolve()
@@ -81,8 +98,11 @@ def main(argv: list[str] | None = None) -> int:
 
     for name in targets:
         dest = home / RUNTIME_TARGETS[name]
-        status = install_target(source_root, dest, args.mode, args.dry_run)
-        print(status)
+        try:
+            print(install_target(source_root, dest, args.mode, args.dry_run, args.force))
+        except FileExistsError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
     return 0
 
 

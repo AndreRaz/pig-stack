@@ -121,6 +121,7 @@ most of the time i want one entry point. sometimes i know exactly what needs doi
 | [`/blast-radius`](skills/blast-radius/SKILL.md) | Find what a change might break and prove the relevant behavior still works. |
 | [`/in-your-own-words`](skills/in-your-own-words/SKILL.md) | Check that the agent understood the goal and constraints before coding. |
 | [`/sharpen`](skills/sharpen/SKILL.md) | Improve a vague task brief without executing it yet. |
+| [`/reframe`](skills/reframe/SKILL.md) | Learn the expert words for what you're building, then rewrite your description with them. |
 | [`/recall`](skills/recall/SKILL.md) | Resume work from ODD task records, git history, and existing context. |
 | [`/pig-swarm`](skills/pig-swarm/SKILL.md) | Split independent work across agents with separate edit boundaries. Opt-in. |
 | [`/arena`](skills/arena/SKILL.md) | Compare competing implementations in isolated worktrees. Opt-in. |
